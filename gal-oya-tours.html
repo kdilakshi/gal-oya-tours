@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gal Oya Adventure Tours | Authentic Eco-Adventures in Sri Lanka</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:wght@300;400;600&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Wilderness Sunset Theme */
+            --sunset-orange: #E76F51;
+            --jungle-teal: #2A9D8F;
+            --forest-emerald: #264653;
+            --golden-yellow: #E9C46A;
+            --sandy-beige: #F4A261;
+            --mist-white: #F8F9FA;
+            --river-blue: #3A86FF;
+            --earth-brown: #8B5A2B;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--forest-emerald);
+            color: var(--mist-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(42, 157, 143, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(231, 111, 81, 0.15) 0%, transparent 50%),
+                linear-gradient(135deg, #1a3c46 0%, #2a5d69 100%);
+            animation: bgShift 20s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(10deg); }
+        }
+
+        /* Floating particles effect */
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: rgba(244, 162, 97, 0.4);
+            border-radius: 50%;
+            animation: float linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(38, 70, 83, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--jungle-teal);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            border-radius: 8px;
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            color: var(--golden-yellow);
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--mist-white);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--sunset-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--golden-yellow);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slideshow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(38, 70, 83, 0.85), rgba(38, 70, 83, 0.7));
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            line-height: 1.1;
+            color: var(--golden-yellow);
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 3px;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: var(--sandy-beige);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            animation: fadeInUp 1s ease-out 0.7s backwards;
+        }
+
+        .tag {
+            background: rgba(42, 157, 143, 0.25);
+            border: 1px solid var(--jungle-teal);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--mist-white);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: rgba(42, 157, 143, 0.4);
+            transform: translateY(-3px);
+            border-color: var(--golden-yellow);
+            box-shadow: 0 5px 15px rgba(233, 196, 106, 0.2);
+        }
+
+        .contact-info {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+        }
+
+        .contact-info a {
+            color: var(--golden-yellow);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-info a:hover {
+            color: var(--sunset-orange);
+            transform: translateX(5px);
+        }
+
+        /* Slideshow Controls */
+        .slideshow-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+
+        .control-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(248, 249, 250, 0.3);
+            border: 2px solid var(--mist-white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-dot.active {
+            background: var(--sunset-orange);
+            border-color: var(--sunset-orange);
+            transform: scale(1.2);
+        }
+
+        /* Slideshow navigation arrows */
+        .slideshow-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 3;
+        }
+
+        .nav-arrow {
+            background: rgba(38, 70, 83, 0.7);
+            color: var(--mist-white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(248, 249, 250, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-arrow:hover {
+            background: var(--sunset-orange);
+            color: var(--mist-white);
+            border-color: var(--sunset-orange);
+            transform: scale(1.1);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--golden-yellow);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--sandy-beige);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Section Styles */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+        
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+        
+        .about-intro {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.1), rgba(231, 111, 81, 0.05));
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--jungle-teal);
+        }
+        
+        .icon-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .title-icon {
+            font-size: 2rem;
+            background: var(--jungle-teal);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .icon-title h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--golden-yellow);
+            margin: 0;
+        }
+        
+        .icon-title h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            color: var(--sandy-beige);
+            margin: 0;
+        }
+        
+        .about-intro p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(248, 249, 250, 0.95);
+        }
+        
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .mission, .vision {
+            background: rgba(42, 157, 143, 0.08);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(42, 157, 143, 0.2);
+        }
+        
+        .mission h4, .vision h4 {
+            color: var(--golden-yellow);
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 0.8rem;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .image-container {
+            position: relative;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .main-image {
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(38, 70, 83, 0.9), transparent);
+            padding: 2rem;
+        }
+
+        .overlay-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .overlay-icon {
+            font-size: 2rem;
+            background: var(--golden-yellow);
+            color: var(--forest-emerald);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay-content p {
+            font-family: 'Montserrat', sans-serif;
+            font-style: italic;
+            color: var(--mist-white);
+            font-size: 1.2rem;
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .core-values {
+            margin: 5rem 0;
+        }
+        
+        .section-subheader {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-subheader h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            color: var(--golden-yellow);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        
+        .section-subheader p {
+            font-size: 1.2rem;
+            color: var(--sandy-beige);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .value-card {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.1), rgba(231, 111, 81, 0.05));
+            border: 1px solid rgba(42, 157, 143, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: valueCardEntry 0.8s ease forwards;
+        }
+
+        /* Staggered animation for value cards */
+        .value-card:nth-child(1) { animation-delay: 0.1s; }
+        .value-card:nth-child(2) { animation-delay: 0.2s; }
+        .value-card:nth-child(3) { animation-delay: 0.3s; }
+        .value-card:nth-child(4) { animation-delay: 0.4s; }
+        .value-card:nth-child(5) { animation-delay: 0.5s; }
+        .value-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes valueCardEntry {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(42, 157, 143, 0.2);
+            border-color: var(--jungle-teal);
+        }
+        
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.2) rotate(5deg);
+            animation: iconFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1.2) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-5px) scale(1.2) rotate(5deg);
+            }
+        }
+        
+        .value-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            color: var(--golden-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .value-card p {
+            color: rgba(248, 249, 250, 0.9);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .value-features {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            flex-wrap: nowrap;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .feature-item {
+            background: rgba(231, 111, 81, 0.1);
+            color: var(--sandy-beige);
+            padding: 0.5rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            border: 1px solid rgba(231, 111, 81, 0.2);
+            white-space: nowrap;
+            flex-shrink: 0;
+            animation: fadeInUp 0.6s ease-out backwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        /* Staggered animation delays for feature items */
+        .feature-item:nth-child(1) { animation-delay: 0.7s; }
+        .feature-item:nth-child(2) { animation-delay: 0.8s; }
+        .feature-item:nth-child(3) { animation-delay: 0.9s; }
+
+        .value-card:hover .feature-item {
+            animation: bounceUp 0.3s ease forwards;
+        }
+
+        .value-card:hover .feature-item:nth-child(1) { animation-delay: 0s; }
+        .value-card:hover .feature-item:nth-child(2) { animation-delay: 0.1s; }
+        .value-card:hover .feature-item:nth-child(3) { animation-delay: 0.2s; }
+
+        @keyframes bounceUp {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .feature-item:hover {
+            background: rgba(42, 157, 143, 0.2);
+            color: var(--golden-yellow);
+            border-color: var(--jungle-teal);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(42, 157, 143, 0.2);
+            cursor: pointer;
+        }
+
+        .feature-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+            border-radius: 20px;
+        }
+
+        .feature-item:hover::after {
+            left: 100%;
+        }
+        
+        .team-section {
+            margin-top: 5rem;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .team-member {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.08), rgba(231, 111, 81, 0.05));
+            border: 1px solid rgba(42, 157, 143, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(42, 157, 143, 0.2);
+            border-color: var(--jungle-teal);
+        }
+        
+        .member-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .member-info {
+            padding: 1.5rem;
+        }
+        
+        .member-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            color: var(--golden-yellow);
+            margin-bottom: 0.3rem;
+        }
+        
+        .member-role {
+            color: var(--jungle-teal);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        
+        .member-bio {
+            color: rgba(248, 249, 250, 0.9);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .member-skills span {
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--sandy-beige);
+            padding: 0.3rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            border: 1px solid rgba(42, 157, 143, 0.2);
+        }
+        
+        /* Tours Section */
+
+
+
+
+
+    /* Tour Actions Styles */
+    .tour-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(42, 157, 143, 0.3);
+    }
+
+    .book-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.8rem 1.5rem;
+        background: rgb(229, 182, 11);
+        color: var(--mist-white);
+        text-decoration: none;
+        border-radius: 10px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(42, 157, 143, 0.3);
+    }
+
+    .book-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(231, 111, 81, 0.4);
+        background: linear-gradient(135deg, var(--sunset-orange), var(--jungle-teal));
+    }
+
+    .btn-icon {
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+    }
+
+    .book-btn:hover .btn-icon {
+        transform: translateX(5px);
+    }
+
+    .details-btn {
+        padding: 0.8rem 1.5rem;
+        background: transparent;
+        color: yellow;
+        border: 1px solid var(--sandy-beige);
+        border-radius: 10px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .details-btn:hover {
+        background: rgba(244, 162, 97, 0.1);
+        color: var(--golden-yellow);
+        border-color: var(--golden-yellow);
+        transform: translateY(-2px);
+    }
+
+    /* Tour Details Modal */
+    .tour-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(38, 70, 83, 0.95);
+        z-index: 2000;
+        overflow-y: auto;
+        padding: 2rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .tour-modal.active {
+        display: block;
+        animation: modalFadeIn 0.5s ease;
+    }
+
+    .tour-modal-content {
+        max-width: 800px;
+        margin: 0 auto;
+        background: linear-gradient(135deg, rgba(42, 157, 143, 0.1), rgba(231, 111, 81, 0.05));
+        border: 1px solid rgba(42, 157, 143, 0.3);
+        border-radius: 20px;
+        padding: 3rem;
+        position: relative;
+        backdrop-filter: blur(10px);
+    }
+
+    .tour-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 2px solid var(--jungle-teal);
+    }
+
+    .tour-modal-header h3 {
+        font-family: 'Bebas Neue', cursive;
+        font-size: 2.5rem;
+        color: var(--golden-yellow);
+        letter-spacing: 1px;
+    }
+
+    .close-tour-modal {
+        background: var(--sunset-orange);
+        color: var(--mist-white);
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .close-tour-modal:hover {
+        background: var(--golden-yellow);
+        color: var(--forest-emerald);
+        transform: rotate(90deg);
+    }
+
+    .tour-details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .tour-highlights {
+        margin-bottom: 2rem;
+    }
+
+    .tour-highlights h4 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.2rem;
+        color: var(--golden-yellow);
+        margin-bottom: 1rem;
+    }
+
+    .highlight-list {
+        list-style: none;
+    }
+
+    .highlight-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+        color: rgba(248, 249, 250, 0.9);
+    }
+
+    .highlight-list li::before {
+        content: '✓';
+        color: var(--jungle-teal);
+        font-weight: bold;
+    }
+
+    .tour-info {
+        background: rgba(42, 157, 143, 0.1);
+        padding: 1.5rem;
+        border-radius: 15px;
+        border: 1px solid rgba(42, 157, 143, 0.2);
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid rgba(42, 157, 143, 0.2);
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: var(--sandy-beige);
+        font-weight: 500;
+    }
+
+    .info-value {
+        color: var(--mist-white);
+        font-weight: 600;
+    }
+
+    .tour-modal-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(42, 157, 143, 0.3);
+    }
+
+    .modal-book-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 1rem 2rem;
+        background: linear-gradient(135deg, var(--jungle-teal), var(--sunset-orange));
+        color: var(--mist-white);
+        text-decoration: none;
+        border-radius: 10px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .modal-book-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(231, 111, 81, 0.4);
+        background: linear-gradient(135deg, var(--sunset-orange), var(--jungle-teal));
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .tour-actions {
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .tour-details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .tour-modal-content {
+            padding: 2rem;
+        }
+
+        .tour-modal-header h3 {
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .tour-actions {
+            padding-top: 1rem;
+        }
+
+        .book-btn,
+        .details-btn {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .tour-modal-content {
+            padding: 1.5rem;
+        }
+    }
+
+
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tour-card {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.15) 0%, rgba(58, 134, 255, 0.1) 100%);
+            border: 1px solid rgba(42, 157, 143, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+            animation: fadeInUp 1s ease-out backwards;
+        }
+
+        .tour-card:nth-child(1) { animation-delay: 0.1s; }
+        .tour-card:nth-child(2) { animation-delay: 0.2s; }
+        .tour-card:nth-child(3) { animation-delay: 0.3s; }
+        .tour-card:nth-child(4) { animation-delay: 0.4s; }
+        .tour-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .tour-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--jungle-teal), var(--sunset-orange));
+        }
+
+        .tour-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(42, 157, 143, 0.3);
+            border-color: var(--jungle-teal);
+        }
+
+        .tour-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .tour-card h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--golden-yellow);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .tour-card p {
+            margin-bottom: 0.8rem;
+            color: rgba(248, 249, 250, 0.9);
+        }
+
+        .tour-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(42, 157, 143, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .tour-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--sandy-beige);
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border: 2px solid rgba(42, 157, 143, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(38, 70, 83, 0.8), rgba(38, 70, 83, 0.2));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item::after {
+            content: attr(data-caption);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(38, 70, 83, 0.95), transparent);
+            color: var(--golden-yellow);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+            text-align: center;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(42, 157, 143, 0.4);
+            border-color: var(--golden-yellow);
+        }
+
+        .gallery-item:hover::after {
+            transform: translateY(0);
+        }
+
+        /* See All Button */
+        .see-all-btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--jungle-teal), var(--sunset-orange));
+            color: var(--mist-white);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(42, 157, 143, 0.3);
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .see-all-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .see-all-btn:hover::before {
+            left: 100%;
+        }
+
+        .see-all-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(231, 111, 81, 0.4);
+            background: linear-gradient(135deg, var(--sunset-orange), var(--jungle-teal));
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Customer Reviews Section */
+        .reviews-section {
+            margin-top: 5rem;
+            padding: 4rem 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .review-card {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.1), rgba(231, 111, 81, 0.05));
+            border: 1px solid rgba(42, 157, 143, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(42, 157, 143, 0.2);
+            border-color: var(--jungle-teal);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 5rem;
+            color: rgba(42, 157, 143, 0.1);
+            font-family: 'Bebas Neue', cursive;
+        }
+
+        .review-rating {
+            color: var(--golden-yellow);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            color: rgba(248, 249, 250, 0.95);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(42, 157, 143, 0.2);
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--jungle-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: var(--golden-yellow);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--sandy-beige);
+        }
+
+        /* Review Animation */
+        .review-card {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: reviewSlideIn 0.8s ease forwards;
+        }
+
+        .review-card:nth-child(1) { animation-delay: 0.1s; }
+        .review-card:nth-child(2) { animation-delay: 0.2s; }
+        .review-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes reviewSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.15), rgba(231, 111, 81, 0.1));
+            border: 1px solid rgba(42, 157, 143, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.25), rgba(231, 111, 81, 0.15));
+            border-color: var(--golden-yellow);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            color: var(--jungle-teal);
+        }
+
+        .contact-card h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            color: var(--golden-yellow);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-card a {
+            color: var(--sandy-beige);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--sunset-orange);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.15) 0%, rgba(231, 111, 81, 0.1) 100%);
+            border-top: 2px solid var(--jungle-teal);
+            border-bottom: 2px solid var(--sunset-orange);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--jungle-teal), var(--sunset-orange));
+            color: var(--mist-white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(42, 157, 143, 0.4);
+            margin-top: 2rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(231, 111, 81, 0.4);
+            background: linear-gradient(135deg, var(--sunset-orange), var(--jungle-teal));
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            background: rgba(38, 70, 83, 0.7);
+            border-top: 2px solid var(--jungle-teal);
+        }
+
+        .footer-tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            color: var(--golden-yellow);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal Styles */
+        .photo-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(38, 70, 83, 0.98);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .photo-modal.active {
+            display: block;
+            animation: modalFadeIn 0.5s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--jungle-teal);
+        }
+
+        .modal-header h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            color: var(--golden-yellow);
+            letter-spacing: 2px;
+        }
+
+        .close-modal {
+            background: var(--sunset-orange);
+            color: var(--mist-white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: var(--golden-yellow);
+            color: var(--forest-emerald);
+            transform: rotate(90deg);
+        }
+
+        .all-photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .photo-item {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .photo-item::after {
+            content: attr(data-caption);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(38, 70, 83, 0.9), transparent);
+            color: var(--mist-white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Full screen image viewer */
+        .fullscreen-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(38, 70, 83, 0.98);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fullscreen-viewer.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .fullscreen-img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-fullscreen {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--sunset-orange);
+            color: var(--mist-white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 3001;
+        }
+
+        .close-fullscreen:hover {
+            background: var(--golden-yellow);
+            color: var(--forest-emerald);
+            transform: rotate(90deg);
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(42, 157, 143, 0.7);
+            color: var(--mist-white);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3001;
+        }
+
+        .nav-btn.prev {
+            left: 20px;
+        }
+
+        .nav-btn.next {
+            right: 20px;
+        }
+
+        .nav-btn:hover {
+            background: var(--sunset-orange);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .image-container {
+                min-height: 400px;
+            }
+            
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .tours-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            .nav-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .slideshow-controls {
+                bottom: 15px;
+            }
+
+            .all-photos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+            
+            .photo-item {
+                height: 200px;
+            }
+            
+            .modal-header h3 {
+                font-size: 2rem;
+            }
+            
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .close-fullscreen {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .icon-title {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.8rem;
+            }
+            
+            .icon-title h3 {
+                font-size: 1.8rem;
+            }
+
+            .logo-container {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .logo-img {
+                height: 50px;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .about-intro,
+            .mission,
+            .vision {
+                padding: 1.5rem;
+            }
+            
+            .section-subheader h3 {
+                font-size: 2rem;
+            }
+            
+            .value-card,
+            .team-member {
+                padding: 1.5rem;
+            }
+
+            .review-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container">
+            <img src="images/logo1.jpg" alt="Gal Oya Adventure Tours Logo" class="logo-img">
+            <div class="logo-text">GAL OYA ADVENTURE TOURS</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#tours">Tours</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="slideshow-container">
+            <!-- Slide 1 - Jeep Safari -->
+            <div class="slide active" style="background-image: url('images/jeep_safari.jpeg');"></div>
+            
+            <!-- Slide 2 - Gal Oya -->
+            <div class="slide" style="background-image: url('images/gal-oya.webp');"></div>
+            
+            <!-- Slide 3 - Hiking -->
+            <div class="slide" style="background-image: url('images/hiking.webp');"></div>
+            
+            <!-- Slide 4 - Boat Safari -->
+            <div class="slide" style="background-image: url('images/pexels-ajaybhargavguduru-1076081.jpg');"></div>
+            
+            <!-- Slide 5 - Cycling -->
+            <div class="slide" style="background-image: url('images/pexels-tomfisk-32383994.jpg');"></div>
+
+            <!-- Navigation Arrows -->
+            <div class="slideshow-nav">
+                <div class="nav-arrow prev">❮</div>
+                <div class="nav-arrow next">❯</div>
+            </div>
+
+            <!-- Control Dots -->
+            <div class="slideshow-controls">
+                <div class="control-dot active" data-slide="0"></div>
+                <div class="control-dot" data-slide="1"></div>
+                <div class="control-dot" data-slide="2"></div>
+                <div class="control-dot" data-slide="3"></div>
+                <div class="control-dot" data-slide="4"></div>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1>EXPLORE SRI LANKA<br>BEYOND THE CROWDS</h1>
+            <p class="subtitle">Eco-friendly adventures in Gal Oya, led by local experts</p>
+            
+            <div class="hero-tags">
+                <span class="tag">🚙 Jeep Safaris</span>
+                <span class="tag">🚤 Boat Safaris</span>
+                <span class="tag">🥾 Hiking</span>
+                <span class="tag">🚴 Cycling</span>
+                <span class="tag">🌿 Nature Walks</span>
+            </div>
+
+            <div class="contact-info">
+                <a href="https://wa.me/94769693920">📞 WhatsApp: +94 76 969 3920</a>
+                <a href="mailto:galoyaadventuretours@gmail.com">📧 galoyaadventuretours@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header scroll-reveal">
+            <h2>ABOUT US</h2>
+            <p>Authentic Eco-Adventure Experiences in Sri Lanka</p>
+        </div>
+        
+        <div class="about-content scroll-reveal">
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="about-intro">
+                        <div class="icon-title">
+                            <div class="title-icon">🏔️</div>
+                            <h3>Discover Gal Oya's Hidden Treasures</h3>
+                        </div>
+                        <p><strong>Gal Oya Adventure Tours</strong> is a locally owned eco-tourism company based near Gal Oya National Park, Sri Lanka. Founded by passionate local guides, we specialize in authentic, sustainable, and low-impact adventures that connect travelers with wildlife, landscapes, and indigenous culture.</p>
+                    </div>
+                    
+                    <div class="mission-vision">
+                        <div class="mission">
+                            <div class="icon-title">
+                                <div class="title-icon">🎯</div>
+                                <h4>Our Mission</h4>
+                            </div>
+                            <p>To provide transformative eco-adventures that respect nature, support local communities, and create meaningful connections between travelers and Sri Lanka's wilderness.</p>
+                        </div>
+                        
+                        <div class="vision">
+                            <div class="icon-title">
+                                <div class="title-icon">✨</div>
+                                <h4>Our Vision</h4>
+                            </div>
+                            <p>To become Sri Lanka's leading sustainable adventure tourism operator, setting new standards for responsible wildlife tourism and cultural preservation.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <div class="image-container">
+                        <div class="main-image" style="background-image: url('images/logo.jpeg');"></div>
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <div class="overlay-icon">🌿</div>
+                                <p>"Connecting people with nature since 2015"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="core-values">
+                <div class="section-subheader">
+                    <h3>Our Core Values</h3>
+                    <p>What sets us apart in the wild</p>
+                </div>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">👨‍🏫</div>
+                        <h4>Local Expertise</h4>
+                        <p>Our guides are born and raised in Gal Oya region with deep knowledge of wildlife, trails, and local culture.</p>
+                        <div class="value-features">
+                            <span class="feature-item">🗺️ Born Locals</span>
+                            <span class="feature-item">📚 Certified Guides</span>
+                            <span class="feature-item">🌍 Bilingual</span>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">🌱</div>
+                        <h4>Sustainable Tourism</h4>
+                        <p>We practice low-impact tourism that protects ecosystems and benefits local communities.</p>
+                        <div class="value-features">
+                            <span class="feature-item">♻️ Zero Plastic</span>
+                            <span class="feature-item">🌳 Carbon Offset</span>
+                            <span class="feature-item">🏘️ Community Support</span>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">👥</div>
+                        <h4>Small Groups</h4>
+                        <p>We keep groups small (max 6-8 people) for personalized experiences and minimal environmental impact.</p>
+                        <div class="value-features">
+                            <span class="feature-item">🔒 Private Tours</span>
+                            <span class="feature-item">👨‍👩‍👧‍👦 Family Friendly</span>
+                            <span class="feature-item">🎯 Customizable</span>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">🛡️</div>
+                        <h4>Safety First</h4>
+                        <p>Your safety is our priority with certified guides, first aid trained staff, and quality equipment.</p>
+                        <div class="value-features">
+                            <span class="feature-item">⛑️ First Aid Certified</span>
+                            <span class="feature-item">📱 Emergency Contact</span>
+                            <span class="feature-item">🔄 Regular Training</span>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">📸</div>
+                        <h4>Unique Experiences</h4>
+                        <p>We offer exclusive access to hidden spots and authentic cultural encounters beyond typical tourist routes.</p>
+                        <div class="value-features">
+                            <span class="feature-item">📍 Hidden Locations</span>
+                            <span class="feature-item">👨‍🌾 Village Visits</span>
+                            <span class="feature-item">🌅 Special Access</span>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h4>Ethical Wildlife</h4>
+                        <p>We follow strict ethical guidelines to ensure wildlife viewing is non-invasive and respectful.</p>
+                        <div class="value-features">
+                            <span class="feature-item">🐘 Safe Distances</span>
+                            <span class="feature-item">🔇 Quiet Observation</span>
+                            <span class="feature-item">🌿 Habitat Respect</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Tours Section -->
+<section id="tours">
+    <div class="section-header scroll-reveal">
+        <h2>OUR ADVENTURES</h2>
+        <p>Carefully curated experiences in Sri Lanka's wilderness</p>
+    </div>
+
+    <div class="tours-grid">
+        <div class="tour-card">
+            <span class="tour-icon">🐘</span>
+            <h3>Boat Safari</h3>
+            <p><strong>Senanayake Samudraya</strong> – Sri Lanka's largest lake inside Gal Oya National Park.</p>
+            <p>Watch elephants living on lake islands and witness the rare sight of elephants swimming island to island. Spot crocodiles, deer, water buffalo & aquatic birds in this calm, scenic & wildlife-rich experience.</p>
+            <div class="tour-meta">
+                <span>⏱ 2-3 hours</span>
+                <span>📍 Gal Oya NP</span>
+                <span>👥 Max 8 people</span>
+            </div>
+            <div class="tour-actions">
+                <a href="https://wa.me/94769693920?text=Hi! I'm interested in booking the Boat Safari tour. Can you provide more details?" class="book-btn" target="_blank">
+                    <span>Book Now</span>
+                    <span class="btn-icon">→</span>
+                </a>
+                <button class="details-btn" onclick="showTourDetails('boat-safari')">Details</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <span class="tour-icon">🥾</span>
+            <h3>Hiking Adventures</h3>
+            <p><strong>Monkey Mountain & Inginiyagala Mountain</strong></p>
+            <p>Start at 6:00 AM for an easy to moderate hike (up & down within 3 hours). Enjoy picnic breakfast & snacks at the summit with stunning sunrise & panoramic views. Guided with safety & first aid support.</p>
+            <div class="tour-meta">
+                <span>⏱ 3 hours</span>
+                <span>🌄 Sunrise views</span>
+                <span>🥾 Moderate difficulty</span>
+            </div>
+            <div class="tour-actions">
+                <a href="https://wa.me/94769693920?text=Hi! I'm interested in booking the Hiking Adventure tour. Can you provide more details?" class="book-btn" target="_blank">
+                    <span>Book Now</span>
+                    <span class="btn-icon">→</span>
+                </a>
+                <button class="details-btn" onclick="showTourDetails('hiking')">Details</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <span class="tour-icon">🚴</span>
+            <h3>Solo Cycling Tours</h3>
+            <p>Cycle through scenic villages, backroads, and countryside from hill country to the east coast.</p>
+            <p>Flexible tour options with local village experiences. Slow, meaningful travel ideal for foreign tourists seeking authentic connections.</p>
+            <div class="tour-meta">
+                <span>🗺️ Flexible routes</span>
+                <span>🌾 Village life</span>
+                <span>🚴‍♂️ Bike provided</span>
+            </div>
+            <div class="tour-actions">
+                <a href="https://wa.me/94769693920?text=Hi! I'm interested in booking the Solo Cycling Tour. Can you provide more details?" class="book-btn" target="_blank">
+                    <span>Book Now</span>
+                    <span class="btn-icon">→</span>
+                </a>
+                <button class="details-btn" onclick="showTourDetails('cycling')">Details</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <span class="tour-icon">🚙</span>
+            <h3>Jeep Safari</h3>
+            <p><strong>Gal Oya National Park</strong></p>
+            <p>Explore untouched wilderness with experienced local trackers. Spot elephants, deer, birds & forest wildlife. Early morning & evening safaris with ethical & responsible wildlife viewing.</p>
+            <div class="tour-meta">
+                <span>🦌 Wildlife rich</span>
+                <span>🌳 Untouched forest</span>
+                <span>📸 Photography friendly</span>
+            </div>
+            <div class="tour-actions">
+                <a href="https://wa.me/94769693920?text=Hi! I'm interested in booking the Jeep Safari tour. Can you provide more details?" class="book-btn" target="_blank">
+                    <span>Book Now</span>
+                    <span class="btn-icon">→</span>
+                </a>
+                <button class="details-btn" onclick="showTourDetails('jeep-safari')">Details</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <span class="tour-icon">🌿</span>
+            <h3>Nature & Bird Watching</h3>
+            <p>Peaceful walks in calm natural settings with expert bird watching & nature observation opportunities.</p>
+            <p>Low-impact eco adventure perfect for those seeking tranquility and close encounters with nature in its purest form.</p>
+            <div class="tour-meta">
+                <span>🦜 Bird watching</span>
+                <span>🌊 Calm waters</span>
+                <span>🔭 Binoculars provided</span>
+            </div>
+            <div class="tour-actions">
+                <a href="https://wa.me/94769693920?text=Hi! I'm interested in booking the Nature & Bird Watching tour. Can you provide more details?" class="book-btn" target="_blank">
+                    <span>Book Now</span>
+                    <span class="btn-icon">→</span>
+                </a>
+                <button class="details-btn" onclick="showTourDetails('nature-watching')">Details</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="section-header scroll-reveal">
+            <h2>VISUAL JOURNEY</h2>
+            <p>Experience the beauty of Gal Oya through our lens</p>
+        </div>
+
+        <div class="gallery-grid scroll-reveal">
+            <!-- Swimming Elephants -->
+            <div class="gallery-item" style="background-image: url('images/ds.jpg');" data-caption="Swimming Elephants 🐘"></div>
+            
+            <!-- Sunrise Hikes -->
+            <div class="gallery-item" style="background-image: url('images/hiking.webp');" data-caption="Sunrise Hikes 🌄"></div>
+            
+            <!-- Boat Safari -->
+            <div class="gallery-item" style="background-image: url('images/boat.jpg');" data-caption="Boat Safari Adventures 🚤"></div>
+            
+            <!-- Gal Oya Landscape -->
+            <div class="gallery-item" style="background-image: url('images/gal-oya.webp');" data-caption="Gal Oya Landscape 🌿"></div>
+            
+           
+            <!-- Local Culture -->
+            <div class="gallery-item" style="background-image: url('images/OIP.webp');" data-caption="Local Culture 🏘️"></div>
+            
+            <!-- Cycling -->
+            <div class="gallery-item" style="background-image: url('images/cycling.jpg');" data-caption="Cycling Adventures 🚴"></div>
+            
+            <!-- Wildlife 1 -->
+            <div class="gallery-item" style="background-image: url('images/IMG_2552.DNG');" data-caption="Wildlife Encounters 🦌"></div>
+            
+          
+        
+        <!-- See All Button -->
+        <div class="text-center scroll-reveal" style="margin-top: 3rem;">
+            <button class="see-all-btn" onclick="showAllImages()">See All Photos 📷</button>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section id="reviews" class="reviews-section">
+        <div class="section-header scroll-reveal">
+            <h2>WHAT OUR TRAVELERS SAY</h2>
+            <p>Real experiences from adventurers like you</p>
+        </div>
+
+        <div class="reviews-grid scroll-reveal">
+            <div class="review-card">
+                <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">"The boat safari was absolutely breathtaking! We saw elephants swimming between islands - a once in a lifetime experience. Our guide Ravindu was incredibly knowledgeable about the wildlife and local history."</p>
+                <div class="review-author">
+                    <div class="author-avatar">SJ</div>
+                    <div class="author-info">
+                        <h4>Sarah Johnson</h4>
+                        <p>From Australia • Boat Safari Experience</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">"Hiking Monkey Mountain for sunrise was the highlight of our Sri Lanka trip. The views were spectacular, and our guide Chamara made sure we were safe while sharing fascinating stories about the area."</p>
+                <div class="review-author">
+                    <div class="author-avatar">MT</div>
+                    <div class="author-info">
+                        <h4>Michael Tanaka</h4>
+                        <p>From Japan • Hiking Adventure</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">"As a solo female traveler, I felt completely safe and welcomed. The cycling tour through local villages gave me an authentic glimpse of Sri Lankan culture that most tourists never see. Highly recommended!"</p>
+                <div class="review-author">
+                    <div class="author-avatar">EF</div>
+                    <div class="author-info">
+                        <h4>Emma Foster</h4>
+                        <p>From UK • Cycling Tour</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">"The jeep safari was incredible! We spotted wild elephants, deer, and countless bird species. What impressed us most was the ethical approach to wildlife viewing - maintaining distance and minimizing disturbance."</p>
+                <div class="review-author">
+                    <div class="author-avatar">RC</div>
+                    <div class="author-info">
+                        <h4>Robert Chen</h4>
+                        <p>From Singapore • Jeep Safari</p>
+                    </div>
+                </div>
+            </div>
+            
+         
+            
+        
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header scroll-reveal">
+            <h2>GET IN TOUCH</h2>
+            <p>We're happy to customize your adventure</p>
+        </div>
+
+        <div class="contact-grid scroll-reveal">
+            <div class="contact-card">
+                <span class="contact-icon">📍</span>
+                <h3>Location</h3>
+                <p>Gal Oya National Park Area<br>Ampara District, Sri Lanka</p>
+            </div>
+
+            <div class="contact-card">
+                <span class="contact-icon">📞</span>
+                <h3>Phone / WhatsApp</h3>
+                <a href="https://wa.me/94769693920">+94 76 969 3920</a>
+            </div>
+
+            <div class="contact-card">
+                <span class="contact-icon">📧</span>
+                <h3>Email</h3>
+                <a href="mailto:galoyaadventuretours@gmail.com">galoyaadventuretours@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section scroll-reveal">
+        <h2 style="font-family: 'Bebas Neue', cursive; font-size: 3rem; margin-bottom: 1rem; color: var(--golden-yellow);">READY FOR ADVENTURE?</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--sandy-beige);">Message us today and explore the wild side of Sri Lanka</p>
+        <a href="https://wa.me/94769693920" class="cta-button">Book Your Adventure</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-tagline">🌍 AUTHENTIC • SUSTAINABLE • LOCAL EXPERIENCES</p>
+        <p style="color: rgba(248, 249, 250, 0.6); margin-top: 1rem;">🕘 Available daily | Advance booking recommended</p>
+        <p style="color: rgba(248, 249, 250, 0.5); margin-top: 2rem; font-size: 0.9rem;">&copy; 2025 Gal Oya Adventure Tours. All rights reserved.</p>
+    </footer>
+
+    <!-- Modal for all photos -->
+    <div id="photoModal" class="photo-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📸 All Gallery Photos</h3>
+                <button class="close-modal" onclick="closeModal()">×</button>
+            </div>
+            <div class="all-photos-grid" id="modalGrid">
+                <!-- Images will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Image Viewer -->
+    <div id="fullscreenViewer" class="fullscreen-viewer">
+        <button class="close-fullscreen" onclick="closeFullscreen()">×</button>
+        <button class="nav-btn prev" onclick="prevFullscreen()">❮</button>
+        <button class="nav-btn next" onclick="nextFullscreen()">❯</button>
+        <img id="fullscreenImage" class="fullscreen-img" src="" alt="">
+    </div>
+
+    <script>
+        // All image data with captions
+        const galleryImages = [
+            { src: 'images/ds.jpg', caption: 'Swimming Elephants in Gal Oya 🐘' },
+            { src: 'images/hiking.webp', caption: 'Sunrise Hiking Adventures 🌄' },
+            { src: 'images/boat.jpg', caption: 'Boat Safari on Senanayake Lake 🚤' },
+            { src: 'images/gal-oya.webp', caption: 'Gal Oya National Park Landscape 🌿' },
+            { src: 'images/hiking2.jpg', caption: 'Mountain Trekking ⛰️' },
+            { src: 'images/OIP.webp', caption: 'Local Village Culture 🏘️' },
+            { src: 'images/cycling.jpg', caption: 'Cycling Through Countryside 🚴' },
+            { src: 'images/IMG_2552.DNG', caption: 'Wildlife Photography 🦌' },
+            { src: 'images/IMG_2556.DNG', caption: 'Nature & Bird Watching 📸' },
+            { src: 'images/jeep_safari.jpeg', caption: 'Jeep Safari Experience 🚙' }
+        ];
+
+        let currentFullscreenIndex = 0;
+
+        function showAllImages() {
+            const modal = document.getElementById('photoModal');
+            const modalGrid = document.getElementById('modalGrid');
+            
+            // Clear existing content
+            modalGrid.innerHTML = '';
+            
+            // Add all images to modal
+            galleryImages.forEach((image, index) => {
+                const photoItem = document.createElement('div');
+                photoItem.className = 'photo-item';
+                photoItem.setAttribute('data-caption', image.caption);
+                photoItem.onclick = () => openFullscreen(index);
+                
+                const img = document.createElement('img');
+                img.src = image.src;
+                img.alt = image.caption;
+                
+                photoItem.appendChild(img);
+                modalGrid.appendChild(photoItem);
+            });
+            
+            // Show modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('photoModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openFullscreen(index) {
+            const viewer = document.getElementById('fullscreenViewer');
+            const fullscreenImage = document.getElementById('fullscreenImage');
+            
+            currentFullscreenIndex = index;
+            fullscreenImage.src = galleryImages[index].src;
+            fullscreenImage.alt = galleryImages[index].caption;
+            
+            viewer.classList.add('active');
+        }
+
+        function closeFullscreen() {
+            const viewer = document.getElementById('fullscreenViewer');
+            viewer.classList.remove('active');
+        }
+
+        function prevFullscreen() {
+            currentFullscreenIndex = (currentFullscreenIndex - 1 + galleryImages.length) % galleryImages.length;
+            const fullscreenImage = document.getElementById('fullscreenImage');
+            fullscreenImage.src = galleryImages[currentFullscreenIndex].src;
+            fullscreenImage.alt = galleryImages[currentFullscreenIndex].caption;
+        }
+
+        function nextFullscreen() {
+            currentFullscreenIndex = (currentFullscreenIndex + 1) % galleryImages.length;
+            const fullscreenImage = document.getElementById('fullscreenImage');
+            fullscreenImage.src = galleryImages[currentFullscreenIndex].src;
+            fullscreenImage.alt = galleryImages[currentFullscreenIndex].caption;
+        }
+
+        // Slideshow functionality
+        class Slideshow {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.dots = document.querySelectorAll('.control-dot');
+                this.prevBtn = document.querySelector('.prev');
+                this.nextBtn = document.querySelector('.next');
+                this.currentIndex = 0;
+                this.totalSlides = this.slides.length;
+                this.autoSlideInterval = null;
+                this.autoSlideDelay = 5000;
+
+                this.init();
+            }
+
+            init() {
+                this.startAutoSlide();
+
+                this.prevBtn.addEventListener('click', () => {
+                    this.prevSlide();
+                    this.resetAutoSlide();
+                });
+
+                this.nextBtn.addEventListener('click', () => {
+                    this.nextSlide();
+                    this.resetAutoSlide();
+                });
+
+                this.dots.forEach(dot => {
+                    dot.addEventListener('click', (e) => {
+                        const index = parseInt(e.target.dataset.slide);
+                        this.goToSlide(index);
+                        this.resetAutoSlide();
+                    });
+                });
+
+                const slideshowContainer = document.querySelector('.slideshow-container');
+                slideshowContainer.addEventListener('mouseenter', () => {
+                    this.stopAutoSlide();
+                });
+
+                slideshowContainer.addEventListener('mouseleave', () => {
+                    this.startAutoSlide();
+                });
+            }
+
+            showSlide(index) {
+                this.slides.forEach(slide => slide.classList.remove('active'));
+                this.dots.forEach(dot => dot.classList.remove('active'));
+
+                this.slides[index].classList.add('active');
+                this.dots[index].classList.add('active');
+                this.currentIndex = index;
+            }
+
+            nextSlide() {
+                let nextIndex = (this.currentIndex + 1) % this.totalSlides;
+                this.showSlide(nextIndex);
+            }
+
+            prevSlide() {
+                let prevIndex = (this.currentIndex - 1 + this.totalSlides) % this.totalSlides;
+                this.showSlide(prevIndex);
+            }
+
+            goToSlide(index) {
+                if (index >= 0 && index < this.totalSlides) {
+                    this.showSlide(index);
+                }
+            }
+
+            startAutoSlide() {
+                this.stopAutoSlide();
+                this.autoSlideInterval = setInterval(() => {
+                    this.nextSlide();
+                }, this.autoSlideDelay);
+            }
+
+            stopAutoSlide() {
+                if (this.autoSlideInterval) {
+                    clearInterval(this.autoSlideInterval);
+                    this.autoSlideInterval = null;
+                }
+            }
+
+            resetAutoSlide() {
+                this.stopAutoSlide();
+                this.startAutoSlide();
+            }
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize slideshow
+            new Slideshow();
+            
+            // Create floating particles
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(particle);
+            }
+
+            // Scroll reveal animation
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Close modal with ESC key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    closeFullscreen();
+                }
+                if (e.key === 'ArrowLeft') {
+                    if (document.getElementById('fullscreenViewer').classList.contains('active')) {
+                        prevFullscreen();
+                    }
+                }
+                if (e.key === 'ArrowRight') {
+                    if (document.getElementById('fullscreenViewer').classList.contains('active')) {
+                        nextFullscreen();
+                    }
+                }
+            });
+        });
+
+
+
+
+        
+    // Tour details data
+    const tourDetails = {
+        'boat-safari': {
+            title: 'Boat Safari Adventure',
+            description: 'Experience the unique spectacle of elephants swimming between islands in Sri Lanka\'s largest lake. This tranquil boat safari offers unparalleled wildlife viewing opportunities in a serene setting.',
+            highlights: [
+                'Elephants swimming between islands',
+                'Crocodile spotting opportunities',
+                'Aquatic bird watching',
+                'Professional local guide',
+                'Small group experience (max 8 people)',
+                'Photography friendly',
+                'Morning or afternoon sessions available'
+            ],
+            info: {
+                'Duration': '2-3 hours',
+                'Best Time': 'Morning (6-9 AM) or Evening (3-6 PM)',
+                'Group Size': 'Maximum 8 people',
+                'Difficulty': 'Easy (suitable for all ages)',
+                'Inclusions': 'Boat, guide, life jackets, drinking water',
+                'Price': 'Contact for pricing (varies by group size)'
+            },
+            whatsappMessage: 'Hi! I\'m interested in booking the Boat Safari tour. Can you provide more details about availability and pricing?'
+        },
+        'hiking': {
+            title: 'Hiking Adventures',
+            description: 'Conquer Monkey Mountain & Inginiyagala Mountain for breathtaking sunrise views. This moderate hike is perfect for nature lovers seeking panoramic vistas and a memorable outdoor experience.',
+            highlights: [
+                'Spectacular sunrise views from summit',
+                'Picnic breakfast included',
+                'First aid certified guides',
+                'Moderate difficulty level',
+                'Local flora and fauna information',
+                'Photography opportunities',
+                'Small group experience'
+            ],
+            info: {
+                'Duration': '3 hours (including breaks)',
+                'Start Time': '6:00 AM',
+                'Distance': '4-5 km round trip',
+                'Elevation Gain': 'Approx. 300 meters',
+                'Difficulty': 'Moderate (some steep sections)',
+                'Inclusions': 'Guide, breakfast, snacks, water, first aid',
+                'Recommended Gear': 'Hiking shoes, water bottle, camera'
+            },
+            whatsappMessage: 'Hi! I\'m interested in booking the Hiking Adventure tour. Can you provide more details about difficulty level and what to bring?'
+        },
+        'cycling': {
+            title: 'Solo Cycling Tours',
+            description: 'Explore the authentic Sri Lankan countryside at your own pace. Cycle through picturesque villages, meet local communities, and experience rural life beyond tourist routes.',
+            highlights: [
+                'Flexible routes and schedules',
+                'Village life experiences',
+                'Well-maintained bicycles provided',
+                'Local guide accompaniment',
+                'Cultural immersion opportunities',
+                'Photography friendly',
+                'Customizable itinerary'
+            ],
+            info: {
+                'Duration': 'Flexible (2-6 hours)',
+                'Distance': '15-40 km (depending on route)',
+                'Terrain': 'Mix of paved and unpaved roads',
+                'Difficulty': 'Easy to moderate',
+                'Bike Type': 'Mountain bikes provided',
+                'Inclusions': 'Bicycle, helmet, guide, water',
+                'Customization': 'Routes can be tailored to fitness level'
+            },
+            whatsappMessage: 'Hi! I\'m interested in booking the Solo Cycling Tour. Can you discuss route options and bike availability?'
+        },
+        'jeep-safari': {
+            title: 'Jeep Safari Experience',
+            description: 'Venture deep into Gal Oya National Park in search of Sri Lanka\'s magnificent wildlife. Our experienced trackers know the best spots for ethical wildlife viewing.',
+            highlights: [
+                'Wildlife tracking with local experts',
+                'Elephant spotting opportunities',
+                'Bird watching (over 150 species)',
+                'Ethical viewing practices',
+                'Comfortable 4x4 vehicles',
+                'Professional photography guidance',
+                'Small group experience'
+            ],
+            info: {
+                'Duration': '3-4 hours',
+                'Best Times': 'Early morning (6 AM) or Late afternoon (3 PM)',
+                'Vehicle': '4x4 Jeep with open roof',
+                'Group Size': 'Maximum 6 people per jeep',
+                'Guide': 'Local wildlife expert',
+                'Inclusions': 'Jeep, guide, park fees, water, binoculars',
+                'What to Bring': 'Camera, sunscreen, hat'
+            },
+            whatsappMessage: 'Hi! I\'m interested in booking the Jeep Safari tour. Can you provide more details about wildlife sightings and best times to visit?'
+        },
+        'nature-watching': {
+            title: 'Nature & Bird Watching',
+            description: 'Immerse yourself in the tranquil beauty of Gal Oya\'s natural landscapes. Perfect for bird enthusiasts and nature lovers seeking peaceful observation opportunities.',
+            highlights: [
+                'Expert bird identification',
+                'Binoculars and field guides provided',
+                'Peaceful, low-impact experience',
+                'Learn about local ecosystems',
+                'Photography opportunities',
+                'Small group or private tours',
+                'Flexible duration'
+            ],
+            info: {
+                'Duration': '2-4 hours (flexible)',
+                'Best Time': 'Early morning for bird activity',
+                'Group Size': 'Maximum 6 people',
+                'Difficulty': 'Easy (gentle walking)',
+                'Equipment': 'Binoculars and guides provided',
+                'Bird Species': 'Over 150 species possible',
+                'Inclusions': 'Guide, equipment, water, snacks'
+            },
+            whatsappMessage: 'Hi! I\'m interested in booking the Nature & Bird Watching tour. Can you provide more details about bird species and best viewing spots?'
+        }
+    };
+
+    function showTourDetails(tourId) {
+        const modal = document.getElementById('tourModal');
+        const tour = tourDetails[tourId];
+        
+        if (!tour) return;
+        
+        // Set modal title
+        document.getElementById('tourModalTitle').textContent = tour.title;
+        
+        // Build modal content
+        let content = `
+            <div class="tour-details-grid">
+                <div>
+                    <div class="tour-highlights">
+                        <h4>Tour Highlights</h4>
+                        <ul class="highlight-list">
+                            ${tour.highlights.map(h => `<li>${h}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <p style="color: rgba(248, 249, 250, 0.9); line-height: 1.6; margin-top: 1.5rem;">
+                        ${tour.description}
+                    </p>
+                </div>
+                <div class="tour-info">
+                    <h4 style="color: var(--golden-yellow); font-family: 'Montserrat', sans-serif; margin-bottom: 1rem;">Tour Information</h4>
+                    ${Object.entries(tour.info).map(([key, value]) => `
+                        <div class="info-item">
+                            <span class="info-label">${key}</span>
+                            <span class="info-value">${value}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('tourModalContent').innerHTML = content;
+        
+        // Set WhatsApp link
+        const whatsappLink = document.getElementById('modalWhatsappLink');
+        whatsappLink.href = `https://wa.me/94769693920?text=${encodeURIComponent(tour.whatsappMessage)}`;
+        
+        // Show modal
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeTourModal() {
+        const modal = document.getElementById('tourModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Close modal with ESC key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeTourModal();
+        }
+    });
+
+    // Close modal when clicking outside content
+    document.getElementById('tourModal').addEventListener('click', (e) => {
+        if (e.target.id === 'tourModal') {
+            closeTourModal();
+        }
+    });
+    </script>
+</body>
+</html>
